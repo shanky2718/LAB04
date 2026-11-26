@@ -3,752 +3,582 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AstraResQ - Intelligent Emergency Response & Ambulance Dispatch System. High-performance command operations platform with dynamic route calculation and bottleneck intelligence.">
-  <title>AstraResQ | Emergency Operations Command Centre</title>
-
-  <!-- Google Fonts: Inter, Rajdhani & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome 6.5.1 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- Chart.js 4.4.1 -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
-  <!-- Application Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="AstraResQ – Smart Ambulance Priority Simulator. Academic emergency operations command dashboard built with pure HTML5 APIs.">
+  <meta name="theme-color" content="#0A1324">
+  <title>ASTRARESQ | Smart Ambulance Priority Simulator</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 </head>
-<body class="theme-black">
+<body data-theme="cyber-navy">
 
-  <!-- 1. INTRO SPLASH OVERLAY (Cinematic Application Intro) -->
-  <div id="intro-splash" class="intro-splash-screen" role="dialog" aria-modal="true" aria-label="AstraResQ System Booting">
-    <div class="splash-content">
-      <div class="splash-radar-pulse">
-        <div class="radar-core"><i class="fa-solid fa-truck-medical"></i></div>
-        <div class="pulse-wave wave-1"></div>
-        <div class="pulse-wave wave-2"></div>
-      </div>
-      <h1 class="splash-title">ASTRA<span class="text-danger">RESQ</span></h1>
-      <p class="splash-subtitle">INTELLIGENT EMERGENCY RESPONSE & DISPATCH PLATFORM</p>
-      <div class="splash-loader">
-        <div class="loader-bar"></div>
-      </div>
-      <div class="splash-disclaimer">
-        <span>BANGALORE RAPID RESPONSE GRID &bull; ACADEMIC DEMONSTRATION SIMULATOR</span>
-      </div>
-      <button id="skip-intro-btn" class="btn btn-outline-light btn-sm mt-3" aria-label="Skip Introduction">
-        <i class="fa-solid fa-forward-step me-1"></i> Skip Intro
-      </button>
-    </div>
-  </div>
-
-  <!-- 2. TOAST NOTIFICATION CONTAINER -->
-  <div id="toast-container" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- 3. NOTIFICATION SLIDE-IN DRAWER -->
-  <aside id="notification-drawer" class="notification-drawer" aria-label="System Notifications Panel">
-    <div class="drawer-header">
-      <h3><i class="fa-solid fa-bell me-2 text-danger"></i> Incident Logs</h3>
-      <div class="drawer-actions">
-        <button id="btn-clear-notifications" class="btn-icon" title="Clear All Logs"><i class="fa-solid fa-trash-can"></i></button>
-        <button id="btn-close-drawer" class="btn-icon" title="Close Panel">&times;</button>
-      </div>
-    </div>
-    <div id="drawer-notification-list" class="drawer-body">
-      <!-- Dynamic notification items -->
-    </div>
-  </aside>
-
-  <!-- 4. TOP NAVIGATION BAR -->
-  <header class="top-navbar">
-    <div class="nav-brand">
-      <button id="mobile-sidebar-toggle" class="btn-icon mobile-only" aria-label="Toggle Sidebar Navigation">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <div class="brand-logo">
-        <div class="brand-icon"><i class="fa-solid fa-staff-snake"></i></div>
+  <!-- ========================================================================= -->
+  <!-- 1. COMMAND HEADER & SYSTEM STATUS                                         -->
+  <!-- ========================================================================= -->
+  <header class="command-header" role="banner">
+    <div class="header-inner">
+      <!-- Brand & Tagline -->
+      <div class="brand-wrapper">
+        <div class="brand-emblem" aria-hidden="true">&#9764;</div>
         <div class="brand-text">
-          <span class="brand-name">ASTRA<span class="text-danger">RESQ</span></span>
-          <span class="brand-tag">OPS COMMAND v2.4</span>
+          <h1>ASTRA<span class="text-highlight">RESQ</span></h1>
+          <p class="tagline">Every Second Matters. Every Response Counts.</p>
         </div>
       </div>
-    </div>
 
-    <!-- Live Digital Clock & Bangalore Zone -->
-    <div class="nav-clock d-none d-md-flex">
-      <div class="clock-indicator"><i class="fa-solid fa-satellite fa-fade text-success"></i></div>
-      <div class="clock-display">
-        <div id="live-clock" class="clock-time font-mono">00:00:00</div>
-        <div class="clock-meta">
-          <span id="live-date">Wed, 19 Nov 2026</span>
-          <span class="badge-zone">BLR / IST (UTC+5:30)</span>
+      <!-- Parameter Configuration Strip (P1 - P6) -->
+      <div class="header-params" title="Dynamic University Assignment Parameters derived from Register Number R">
+        <div class="reg-input-group">
+          <label for="regNumberInput">Reg R:</label>
+          <input type="text" id="regNumberInput" maxlength="3" value="247" aria-label="University Register Number last 3 digits">
+          <button id="btnApplyR" class="btn btn-outline btn-sm" title="Recompute P1-P6 and update active database/algorithms">Apply</button>
         </div>
+        <span class="param-badge-pill" id="badgeP1" title="P1: Web Worker Analysis Algorithm">P1: 1 (Rolling W=5)</span>
+        <span class="param-badge-pill" id="badgeP2" title="P2: Canvas Chart Type">P2: 3 (Donut)</span>
+        <span class="param-badge-pill" id="badgeP3" title="P3: Synthetic Incident Volume">P3: 9700</span>
+        <span class="param-badge-pill" id="badgeP4" title="P4: IndexedDB Database Name">P4: astraresq_247</span>
       </div>
-    </div>
 
-    <!-- Quick Demo Bar & Actions -->
-    <div class="nav-actions">
-      <!-- Fast Scenario Trigger Button -->
-      <button id="btn-quick-critical-test" class="btn btn-sm btn-critical-test d-none d-lg-inline-flex" title="Inject Test Cardiac Incident">
-        <i class="fa-solid fa-bolt-lightning me-1"></i> Quick Test: Critical Call
-      </button>
-
-      <!-- Audio Mute/Unmute -->
-      <button id="sound-toggle-btn" class="nav-tool-btn" title="Toggle Sound Alerts" aria-label="Toggle Audio Alerts">
-        <i id="sound-icon" class="fa-solid fa-volume-xmark text-muted"></i>
-      </button>
-
-      <!-- Black / White Theme Selector -->
-      <button id="theme-toggle-btn" class="nav-tool-btn" title="Toggle Black/White Theme" aria-label="Toggle Black/White Theme">
-        <i id="theme-icon" class="fa-solid fa-sun"></i>
-      </button>
-
-      <!-- Notification Bell -->
-      <button id="notif-bell-btn" class="nav-tool-btn position-relative" title="Notifications" aria-label="View Incident Notifications">
-        <i class="fa-solid fa-bell"></i>
-        <span id="notif-badge" class="badge-notif-pill" style="display: none;">0</span>
-      </button>
-
-      <!-- Operator Profile -->
-      <div class="operator-profile d-none d-sm-flex">
-        <div class="operator-avatar">
-          <i class="fa-solid fa-headset"></i>
+      <!-- Network Status & Quick Actions -->
+      <div class="header-status-group">
+        <div id="networkStatusPill" class="status-pill online" role="status" aria-live="polite">
+          <span class="status-dot pulse"></span>
+          <span id="networkStatusText">ONLINE</span>
         </div>
-        <div class="operator-info">
-          <span class="operator-name">Officer In-Charge</span>
-          <span class="operator-role font-mono text-success">DISPATCH OPERATOR</span>
-        </div>
+        <button id="btnOpenSettings" class="btn btn-outline btn-sm" aria-label="Open System Settings">
+          &#9881; Settings
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- 5. MAIN APPLICATION LAYOUT -->
-  <div class="app-layout">
-    <!-- Responsive Left Sidebar Navigation -->
-    <nav id="sidebar" class="app-sidebar" aria-label="Primary Navigation">
-      <ul class="sidebar-nav">
-        <li>
-          <a href="#" class="nav-item active" data-view="dashboard">
-            <i class="fa-solid fa-gauge-high"></i>
-            <span>Command Dashboard</span>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-item" data-view="dispatch">
-            <i class="fa-solid fa-map-location-dot"></i>
-            <span>Live Dispatch Center</span>
-            <span class="sidebar-pulse-dot"></span>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-item" data-view="emergencies">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <span>Emergencies Intake</span>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-item" data-view="ambulances">
-            <i class="fa-solid fa-truck-medical"></i>
-            <span>Ambulance Fleet</span>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-item" data-view="analytics">
-            <i class="fa-solid fa-chart-line"></i>
-            <span>Bottleneck & Analytics</span>
-          </a>
-        </li>
-      </ul>
+  <!-- ========================================================================= -->
+  <!-- 2. MAIN DASHBOARD CONTENT                                                 -->
+  <!-- ========================================================================= -->
+  <main class="dashboard-container" role="main">
 
-      <!-- Sidebar Footer Controls -->
-      <div class="sidebar-footer">
-        <div class="simulation-badge-card">
-          <div class="sim-title"><i class="fa-solid fa-microchip text-primary"></i> Academic Simulator</div>
-          <p class="sim-text">Bangalore coordinates and vehicles are simulated models.</p>
-          <button id="btn-reset-demo-data" class="btn btn-outline-secondary btn-xs w-100 mt-2">
-            <i class="fa-solid fa-rotate-left me-1"></i> Reset Demo Data
-          </button>
-        </div>
+    <!-- Educational Simulation Disclaimer -->
+    <section class="disclaimer-banner" role="note" aria-label="Educational Disclaimer">
+      <div>
+        <strong>EDUCATIONAL SIMULATION NOTICE:</strong> This application is an academic software engineering simulation for algorithmic priority evaluation and HTML5 API exploration. All priority rules and ambulance movements are configurable simulation models. Never present simulated outputs as clinical triage or real dispatch orders.
       </div>
-    </nav>
+      <span class="param-badge-pill" id="badgeP5P6">P5: astraresq-247-v1 | P6: 5s Autosave</span>
+    </section>
 
-    <!-- Content Workspace -->
-    <main class="app-content">
-
-      <!-- ================================================================= -->
-      <!-- VIEW 1: COMMAND DASHBOARD -->
-      <!-- ================================================================= -->
-      <section id="view-dashboard" class="view-panel active-view">
-        <div class="view-header">
-          <div>
-            <h2 class="view-title">Command Overview & Active Telemetry</h2>
-            <p class="view-subtitle">Real-time status of emergency units, active dispatches, and emergency calls across Bangalore.</p>
-          </div>
-          <div class="view-actions">
-            <button class="btn btn-primary btn-sm btn-ripple" onclick="navigateToSection('dispatch')">
-              <i class="fa-solid fa-paper-plane me-1"></i> Open Dispatch Console
-            </button>
-          </div>
+    <!-- Telemetry KPI Summary Cards -->
+    <section class="kpi-grid" aria-label="System Key Performance Indicators">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>Total Incidents</span>
+          <span>&#128203;</span>
         </div>
+        <div class="kpi-value font-mono" id="kpiTotalIncidents">0</div>
+        <div class="kpi-subtext" id="kpiSessionCount">Session: +0 added</div>
+      </div>
 
-        <!-- 6 Academic Metric Statistics Cards -->
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-icon-wrapper icon-bg-info">
-              <i class="fa-solid fa-truck-medical"></i>
-            </div>
-            <div class="stat-details">
-              <span class="stat-label">Total Ambulances</span>
-              <div id="stat-total-amb" class="stat-number font-mono">0</div>
-              <span class="stat-meta text-muted">Active in Fleet Registry</span>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper icon-bg-success">
-              <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <div class="stat-details">
-              <span class="stat-label">Available Ambulances</span>
-              <div id="stat-avail-amb" class="stat-number font-mono text-success">0</div>
-              <span class="stat-meta text-success"><i class="fa-solid fa-circle fa-fade"></i> Ready for Immediate Dispatch</span>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper icon-bg-warning">
-              <i class="fa-solid fa-bell"></i>
-            </div>
-            <div class="stat-details">
-              <span class="stat-label">Active Emergencies</span>
-              <div id="stat-active-emg" class="stat-number font-mono text-warning">0</div>
-              <span class="stat-meta text-muted">Pending & In-Transit</span>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper icon-bg-danger">
-              <i class="fa-solid fa-heart-pulse"></i>
-            </div>
-            <div class="stat-details">
-              <span class="stat-label">Critical Emergencies</span>
-              <div id="stat-critical-emg" class="stat-number font-mono text-danger">0</div>
-              <span class="stat-meta text-danger"><i class="fa-solid fa-triangle-exclamation"></i> High Priority Triage</span>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper icon-bg-primary">
-              <i class="fa-solid fa-clipboard-check"></i>
-            </div>
-            <div class="stat-details">
-              <span class="stat-label">Completed Dispatches</span>
-              <div id="stat-completed-dsp" class="stat-number font-mono">0</div>
-              <span class="stat-meta text-muted">Resolved & Admitted</span>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper icon-bg-emerald">
-              <i class="fa-solid fa-stopwatch"></i>
-            </div>
-            <div class="stat-details">
-              <span class="stat-label">Average Response Time</span>
-              <div id="stat-avg-time" class="stat-number font-mono text-success">0m</div>
-              <span class="stat-meta text-muted">Target National SLA &le; 8 min</span>
-            </div>
-          </div>
+      <div class="kpi-card kpi-critical">
+        <div class="kpi-header">
+          <span>Critical (P1)</span>
+          <span>&#9888;</span>
         </div>
+        <div class="kpi-value font-mono" id="kpiCriticalIncidents">0</div>
+        <div class="kpi-subtext">Immediate Response Sim</div>
+      </div>
 
-        <!-- Dashboard Split Columns -->
-        <div class="dashboard-split-grid mt-4">
-          <!-- Active Emergencies Queue -->
-          <div class="card dash-card">
-            <div class="card-header d-flex justify-content-between align-items-center">
-              <h3 class="card-title"><i class="fa-solid fa-triangle-exclamation text-danger me-2"></i> Active Incidents Needing Action</h3>
-              <button class="btn btn-link btn-sm" onclick="navigateToSection('emergencies')">View All &rarr;</button>
-            </div>
-            <div class="card-body p-0">
-              <div id="dash-active-emergencies-list" class="incident-card-stack">
-                <!-- Injected via JavaScript -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Ambulance Fleet Status Grid -->
-          <div class="card dash-card">
-            <div class="card-header d-flex justify-content-between align-items-center">
-              <h3 class="card-title"><i class="fa-solid fa-satellite-dish text-primary me-2"></i> Fleet Deployment Matrix</h3>
-              <button class="btn btn-link btn-sm" onclick="navigateToSection('ambulances')">Manage Fleet &rarr;</button>
-            </div>
-            <div class="card-body">
-              <div id="dash-fleet-grid" class="fleet-overview-grid">
-                <!-- Injected via JavaScript -->
-              </div>
-            </div>
-          </div>
+      <div class="kpi-card kpi-high">
+        <div class="kpi-header">
+          <span>High Priority (P2)</span>
+          <span>&#9201;</span>
         </div>
+        <div class="kpi-value font-mono" id="kpiHighIncidents">0</div>
+        <div class="kpi-subtext">Urgent Response Sim</div>
+      </div>
 
-        <!-- Recent Activity Feed -->
-        <div class="card dash-card mt-4">
+      <div class="kpi-card kpi-ambulance">
+        <div class="kpi-header">
+          <span>Available Ambulances</span>
+          <span>&#128657;</span>
+        </div>
+        <div class="kpi-value font-mono" id="kpiAvailableAmbulances">6 / 6</div>
+        <div class="kpi-subtext" id="kpiFleetStatus">Fleet Ready (100%)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>Avg Response Time</span>
+          <span>&#9200;</span>
+        </div>
+        <div class="kpi-value font-mono" id="kpiAvgResponseTime">0.0 m</div>
+        <div class="kpi-subtext" id="kpiThresholdStatus">Within simulated limit</div>
+      </div>
+    </section>
+
+    <!-- Two-Column Operations Grid -->
+    <div class="ops-grid">
+      
+      <!-- LEFT COLUMN: Incident Registration & Priority Queue -->
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        
+        <!-- Component 8 & 9: Emergency Incident Registration Form (Task 3 & 4) -->
+        <section class="card" aria-labelledby="formTitle">
           <div class="card-header">
-            <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left text-muted me-2"></i> Recent Dispatch & Mission History</h3>
-          </div>
-          <div class="card-body">
-            <div id="dash-activity-feed" class="activity-feed">
-              <!-- Injected via JavaScript -->
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- VIEW 2: LIVE DISPATCH CENTER (3-Panel Command Console) -->
-      <!-- ================================================================= -->
-      <section id="view-dispatch" class="view-panel">
-        <div class="dispatch-center-header">
-          <div>
-            <h2 class="view-title"><i class="fa-solid fa-satellite fa-fade text-danger me-2"></i> Live Bangalore Dispatch Command Center</h2>
-            <div class="simulation-disclaimer-pill">
-              <i class="fa-solid fa-shield-halved text-warning me-1"></i> ACADEMIC SIMULATION — NOT REAL-WORLD DISPATCH OR GPS TRACKING
+            <h2 id="formTitle" class="card-title">
+              <span class="icon-badge">&#10010;</span> Incident Registration
+            </h2>
+            <div id="draftSavePill" class="draft-pill" title="Autosaved via Session Storage">
+              <span>&#10003;</span> <span id="draftSaveTime">Draft ready</span>
             </div>
           </div>
 
-          <!-- Evaluator Controlled Failure Switch -->
-          <div class="d-flex align-items-center gap-3">
-            <div class="form-check form-switch stress-test-switch" title="Simulates a network timeout during dispatch confirmation">
-              <input class="form-check-input" type="checkbox" id="simulate-failure-toggle">
-              <label class="form-check-label font-mono small text-warning" for="simulate-failure-toggle">
-                Simulate Network Timeout (Evaluation Test)
-              </label>
+          <form id="incidentForm" novalidate>
+            <!-- Category -->
+            <div class="form-group">
+              <label for="incidentCategory">Emergency Incident Category *</label>
+              <select id="incidentCategory" class="form-control" required>
+                <option value="Cardiac emergency">Cardiac emergency</option>
+                <option value="Road traffic accident">Road traffic accident</option>
+                <option value="Respiratory emergency">Respiratory emergency</option>
+                <option value="Trauma">Trauma</option>
+                <option value="General medical emergency">General medical emergency</option>
+              </select>
             </div>
-          </div>
-        </div>
 
-        <!-- 3-Panel Grid -->
-        <div class="dispatch-three-panel-grid mt-3">
-          <!-- LEFT PANEL: Active Emergency Queue -->
-          <div class="panel-column dispatch-left-panel">
-            <div class="column-card h-100">
-              <div class="column-header">
-                <h3 class="column-title"><i class="fa-solid fa-list-ol me-2"></i> Incident Queue</h3>
-                <span class="badge bg-danger">Critical First</span>
-              </div>
-              <div id="dispatch-emergency-queue" class="queue-scrollable-list">
-                <!-- Injected via JavaScript -->
-              </div>
-            </div>
-          </div>
-
-          <!-- CENTER PANEL: Interactive Bangalore Simulation Map -->
-          <div class="panel-column dispatch-center-panel">
-            <div class="column-card map-card h-100">
-              <div class="map-toolbar">
-                <div class="map-tools-left">
-                  <span class="map-badge font-mono"><i class="fa-solid fa-crosshairs text-success me-1"></i> BANGALORE RADAR GRID</span>
-                  <select id="map-layer-filter" class="form-select form-select-xs d-inline-block w-auto ms-2">
-                    <option value="all">Layer: All Entities</option>
-                    <option value="emergencies">Layer: Emergencies Only</option>
-                    <option value="ambulances">Layer: Ambulances Only</option>
-                  </select>
-                </div>
-                <div class="map-tools-right">
-                  <button id="map-zoom-in" class="btn btn-xs btn-secondary" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
-                  <button id="map-zoom-out" class="btn btn-xs btn-secondary" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
-                  <button id="map-zoom-reset" class="btn btn-xs btn-secondary" title="Reset Map View"><i class="fa-solid fa-compress"></i></button>
+            <!-- Severity & Priority -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="incidentSeverity">Severity (1-10): <span id="severityDisplay" class="range-val">7</span></label>
+                <div class="range-group">
+                  <input type="range" id="incidentSeverity" min="1" max="10" value="7">
                 </div>
               </div>
-
-              <!-- Canvas Simulation Map -->
-              <div class="canvas-wrapper">
-                <canvas id="bangalore-canvas-map"></canvas>
+              <div class="form-group">
+                <label for="incidentPriority">Simulated Priority *</label>
+                <select id="incidentPriority" class="form-control">
+                  <option value="P1 - Critical">P1 – Critical</option>
+                  <option value="P2 - High">P2 – High</option>
+                  <option value="P3 - Medium">P3 – Medium</option>
+                  <option value="P4 - Low">P4 – Low</option>
+                </select>
               </div>
+            </div>
 
-              <div class="map-footer-legend">
-                <div class="legend-item"><span class="legend-dot dot-critical"></span> Critical Call</div>
-                <div class="legend-item"><span class="legend-dot dot-high"></span> High Call</div>
-                <div class="legend-item"><span class="legend-dot dot-available"></span> Available Unit</div>
-                <div class="legend-item"><span class="legend-dot dot-transit"></span> Dispatched (Transit)</div>
-                <div class="legend-item"><span class="legend-dot dot-scene"></span> On Scene</div>
+            <!-- Simulated Response Time in Minutes -->
+            <div class="form-group">
+              <label for="simulatedResponseTime">Simulated Response Time (Minutes) *</label>
+              <input type="number" id="simulatedResponseTime" class="form-control font-mono" min="1" max="60" step="0.5" value="8.5" required>
+            </div>
+
+            <!-- Geolocation (Task 4) -->
+            <div class="form-group">
+              <label>Incident Geolocation (HTML5 Geolocation API)</label>
+              <div class="geo-box">
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <button type="button" id="btnCaptureGPS" class="btn btn-outline btn-sm">
+                    &#128225; Capture GPS
+                  </button>
+                  <button type="button" id="btnToggleManualCoords" class="btn btn-outline btn-sm">
+                    Manual Coords
+                  </button>
+                  <button type="button" id="btnLocationPending" class="btn btn-outline btn-sm">
+                    Pending Fallback
+                  </button>
+                </div>
+                <div class="geo-telemetry" id="geoTelemetryDisplay">
+                  <span>Lat: <strong id="geoLat">--.----</strong></span>
+                  <span>Lon: <strong id="geoLon">--.----</strong></span>
+                  <span>Accuracy: <strong id="geoAcc">-- m</strong></span>
+                </div>
+                <div id="geoStatus" class="geo-status-indicator pending">
+                  Status: Ready to capture GPS or select manual fallback.
+                </div>
+                <!-- Manual coordinates override inputs -->
+                <div id="manualCoordsContainer" style="display: none; margin-top: 0.5rem;" class="form-row">
+                  <input type="number" id="manualLat" class="form-control font-mono" step="0.0001" placeholder="Manual Latitude (e.g. 12.9716)">
+                  <input type="number" id="manualLon" class="form-control font-mono" step="0.0001" placeholder="Manual Longitude (e.g. 77.5946)">
+                </div>
               </div>
+            </div>
+
+            <!-- Incident Description Free Text -->
+            <div class="form-group">
+              <label for="incidentDescription">Description & Clinical Observations *</label>
+              <textarea id="incidentDescription" class="form-control" placeholder="Describe victim symptoms, exact landmarks, or scene observations..."></textarea>
+            </div>
+
+            <!-- Form Actions -->
+            <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+              <button type="submit" id="btnSubmitIncident" class="btn btn-danger" style="flex: 1;">
+                &#10004; Register Simulation Incident
+              </button>
+              <button type="button" id="btnClearForm" class="btn btn-outline">
+                Clear
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Component 10: Priority Incident Queue -->
+        <section class="card" aria-labelledby="queueTitle">
+          <div class="card-header">
+            <h2 id="queueTitle" class="card-title">
+              <span class="icon-badge">&#9200;</span> Priority Simulation Queue
+            </h2>
+            <span class="badge-p1 queue-badge" id="queuePendingCount">0 Pending</span>
+          </div>
+          <div class="priority-queue" id="priorityQueueContainer">
+            <!-- Dynamically populated queue items -->
+            <p style="text-align: center; padding: 1.5rem; color: var(--text-muted);">
+              No pending emergency incidents in queue.
+            </p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Canvas Analytics, Worker Console, Fleet & Insights -->
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        
+        <!-- Component 13: Canvas 2D Analytics Workbench (Task 7 & P2) -->
+        <section class="card" aria-labelledby="canvasTitle">
+          <div class="card-header">
+            <h2 id="canvasTitle" class="card-title">
+              <span class="icon-badge">&#128200;</span> Canvas 2D Telemetry & Visual Analytics
+            </h2>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <select id="chartTypeSelect" class="form-control font-mono" style="padding: 0.25rem 0.5rem; font-size: 0.78rem;">
+                <option value="0">P2=0: Category Bar Chart</option>
+                <option value="1">P2=1: Timeline Line Chart</option>
+                <option value="2">P2=2: Geo-Scatter Map</option>
+                <option value="3" selected>P2=3: Category Donut Chart</option>
+              </select>
+              <button id="btnExportPNG" class="btn btn-outline btn-sm" title="Export High-Res Canvas as PNG">
+                &#128190; Export PNG
+              </button>
             </div>
           </div>
 
-          <!-- RIGHT PANEL: Intelligent Recommendation & Dispatch Action -->
-          <div class="panel-column dispatch-right-panel">
-            <div class="column-card h-100">
-              <div class="column-header">
-                <h3 class="column-title"><i class="fa-solid fa-microchip text-primary me-2"></i> Decision Engine</h3>
-                <span class="badge bg-primary">Automated</span>
-              </div>
-              <div id="dispatch-recommendation-console" class="console-scrollable-body">
-                <!-- Dynamically updated by dispatch.js -->
-              </div>
+          <div class="canvas-wrapper" id="canvasWrapper">
+            <canvas id="analyticsCanvas" width="800" height="360" role="img" aria-label="Incident Analytics Chart"></canvas>
+            <div id="canvasTooltip" class="canvas-tooltip"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-subtle);">
+            <span id="canvasCaption">Native Canvas 2D | devicePixelRatio Crisp Scaling | Interactive Hit-Testing Active</span>
+            <span id="canvasHitTestInfo">Hover or click canvas elements for incident details</span>
+          </div>
+        </section>
+
+        <!-- Component 14: Web Worker Analysis & Main Thread Comparison Console (Task 6 & P1) -->
+        <section class="card worker-card" aria-labelledby="workerTitle">
+          <div class="card-header">
+            <h2 id="workerTitle" class="card-title">
+              <span class="icon-badge">&#9881;</span> Multithreaded Web Worker Engine (P1 Analysis)
+            </h2>
+            <span class="param-badge-pill" id="activeP1AlgorithmBadge">Active P1: Rolling Stats (W=5)</span>
+          </div>
+
+          <!-- Progress Bar & Status -->
+          <div class="progress-container">
+            <div class="progress-header">
+              <span id="workerStatusText">Engine Idle. Ready to process IndexedDB records.</span>
+              <span id="workerPercentText" class="font-mono">0%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div id="workerProgressBar" class="progress-bar-fill"></div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- ================================================================= -->
-      <!-- VIEW 3: EMERGENCY MANAGEMENT & INTAKE -->
-      <!-- ================================================================= -->
-      <section id="view-emergencies" class="view-panel">
-        <div class="view-header">
-          <div>
-            <h2 class="view-title">Emergency Intake & Incident Registry</h2>
-            <p class="view-subtitle">Register incoming 112/108 emergency calls with geographic validation and priority classification.</p>
-          </div>
-          <div class="view-actions">
-            <button id="btn-open-new-emergency" class="btn btn-danger btn-ripple">
-              <i class="fa-solid fa-plus me-1"></i> Register New Emergency
+          <!-- Execution Controls & Benchmarks -->
+          <div class="worker-actions">
+            <button id="btnRunWorker" class="btn btn-primary btn-sm">
+              &#9658; Run in Web Worker (Background)
             </button>
-          </div>
-        </div>
+            <button id="btnRunMainThread" class="btn btn-outline btn-sm" title="Run identical algorithm on main thread to compare responsiveness">
+              Run on Main Thread
+            </button>
+            <button id="btnCancelWorker" class="btn btn-danger btn-sm" disabled>
+              &#10006; Cancel Worker
+            </button>
 
-        <!-- Filter & Search Toolbar -->
-        <div class="card mb-3">
-          <div class="card-body py-2">
-            <div class="row g-2 align-items-center">
-              <div class="col-md-5">
-                <div class="input-icon-group">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-                  <input type="text" id="emg-search-input" class="form-control form-control-sm" placeholder="Search by ID, Patient name, Area, or Type...">
-                </div>
-              </div>
-              <div class="col-md-3">
-                <select id="emg-filter-severity" class="form-select form-select-sm">
-                  <option value="all">Filter: All Severities</option>
-                  <option value="Critical">Critical</option>
-                  <option value="High">High</option>
-                  <option value="Medium">Medium</option>
-                  <option value="Low">Low</option>
-                </select>
-              </div>
-              <div class="col-md-3">
-                <select id="emg-filter-status" class="form-select form-select-sm">
-                  <option value="all">Filter: All Statuses</option>
-                  <option value="Pending">Pending</option>
-                  <option value="Assigned">Assigned</option>
-                  <option value="On Scene">On Scene</option>
-                  <option value="Resolved">Resolved</option>
-                </select>
-              </div>
+            <!-- Benchmark Results -->
+            <div class="benchmark-badge" id="benchmarkResults">
+              Worker: <strong id="workerTime">-- ms</strong> | Main Thread: <strong id="mainThreadTime">-- ms</strong>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Emergencies Table -->
-        <div class="card">
-          <div class="card-body p-0 table-responsive">
-            <table class="table custom-table mb-0">
+        <!-- Component 16: Synthetic Data Generator (Task 5, P3 & P4) -->
+        <section class="card" aria-labelledby="synthTitle">
+          <div class="card-header">
+            <h2 id="synthTitle" class="card-title">
+              <span class="icon-badge">&#9889;</span> High-Volume Synthetic Data Generator (P3)
+            </h2>
+            <span class="param-badge-pill" id="badgeDbTarget">Target DB: astraresq_247</span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <label for="synthVolumeInput" style="font-size: 0.82rem; font-weight: 600;">P3 Record Count:</label>
+              <input type="number" id="synthVolumeInput" class="form-control font-mono" style="width: 100px;" value="9700">
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button id="btnGenerateP3" class="btn btn-primary btn-sm">
+                &#9889; Bulk Insert P3 Synthetic Records (IDB)
+              </button>
+              <button id="btnClearDB" class="btn btn-outline btn-sm">
+                Clear All Incidents
+              </button>
+            </div>
+          </div>
+
+          <div style="font-size: 0.78rem; font-family: var(--font-mono); color: var(--accent-cyan); background: rgba(0,0,0,0.3); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);" id="synthPerfMetrics">
+            Bulk Benchmark: Ready to generate synthetic incidents around Bangalore reference location (12.9716°N, 77.5946°E).
+          </div>
+        </section>
+
+        <!-- Section 14 Innovation: Smart Response Insight Engine -->
+        <section class="card insight-card" aria-labelledby="insightTitle">
+          <div class="card-header">
+            <h2 id="insightTitle" class="card-title">
+              <span class="icon-badge">&#129504;</span> Smart Response Insight Engine
+            </h2>
+            <span class="param-badge-pill">Autonomous Intelligence</span>
+          </div>
+
+          <div class="insight-metrics-grid">
+            <div class="insight-metric-item">
+              <div class="insight-metric-label">High-Latency Outliers</div>
+              <div class="insight-metric-val" id="insightLatencyCount">0</div>
+              <div style="font-size: 0.72rem; color: var(--text-subtle);">Response > Warning Threshold</div>
+            </div>
+
+            <div class="insight-metric-item">
+              <div class="insight-metric-label">Proximity Clusters Identified</div>
+              <div class="insight-metric-val" id="insightClusterCount">0</div>
+              <div style="font-size: 0.72rem; color: var(--text-subtle);">Geographic Hotspots (P1)</div>
+            </div>
+
+            <div class="insight-metric-item">
+              <div class="insight-metric-label">Fleet Workload Utilization</div>
+              <div class="insight-metric-val" id="insightFleetUtilization">0%</div>
+              <div style="font-size: 0.72rem; color: var(--text-subtle);">Active Dispatches / Fleet</div>
+            </div>
+
+            <div class="insight-metric-item">
+              <div class="insight-metric-label">Priority 1 Concentration</div>
+              <div class="insight-metric-val" id="insightP1Ratio">0%</div>
+              <div style="font-size: 0.72rem; color: var(--text-subtle);">Critical Case Percentage</div>
+            </div>
+          </div>
+
+          <div id="insightSummaryText" style="font-size: 0.82rem; background: rgba(0,0,0,0.4); padding: 0.75rem; border-radius: var(--radius-sm); border-left: 3px solid var(--accent-cyan); color: var(--text-main);">
+            Insight Engine ready. Run Web Worker analysis to synthesize response patterns and ambulance allocation efficiency.
+          </div>
+        </section>
+
+        <!-- Component 13: Simulated Ambulance Management Grid -->
+        <section class="card" aria-labelledby="fleetTitle">
+          <div class="card-header">
+            <h2 id="fleetTitle" class="card-title">
+              <span class="icon-badge">&#128657;</span> Simulated Ambulance Fleet Status
+            </h2>
+            <span class="param-badge-pill">6 Simulated Units</span>
+          </div>
+
+          <div class="ambulance-grid" id="ambulanceFleetGrid">
+            <!-- Dynamically populated ambulance cards -->
+          </div>
+        </section>
+
+        <!-- Component 11 & 12: Incident History, Search & Date Range Filters (Task 5) -->
+        <section class="card" aria-labelledby="historyTitle">
+          <div class="card-header">
+            <h2 id="historyTitle" class="card-title">
+              <span class="icon-badge">&#128196;</span> Incident History & Database Query Engine
+            </h2>
+            <span class="param-badge-pill" id="historyRecordCount">0 Records</span>
+          </div>
+
+          <!-- Filter & Search Toolbar -->
+          <div class="table-filter-bar">
+            <div class="filter-inputs">
+              <input type="text" id="searchInput" class="form-control" placeholder="Search by text / ID..." style="width: 180px;">
+              
+              <select id="filterCategory" class="form-control">
+                <option value="ALL">All Categories</option>
+                <option value="Cardiac emergency">Cardiac emergency</option>
+                <option value="Road traffic accident">Road traffic accident</option>
+                <option value="Respiratory emergency">Respiratory emergency</option>
+                <option value="Trauma">Trauma</option>
+                <option value="General medical emergency">General medical emergency</option>
+              </select>
+
+              <select id="filterPriority" class="form-control">
+                <option value="ALL">All Priorities</option>
+                <option value="P1 - Critical">P1 - Critical</option>
+                <option value="P2 - High">P2 - High</option>
+                <option value="P3 - Medium">P3 - Medium</option>
+                <option value="P4 - Low">P4 - Low</option>
+              </select>
+            </div>
+
+            <!-- IDBKeyRange Date Range Query Trigger -->
+            <div style="display: flex; gap: 0.4rem; align-items: center;">
+              <input type="date" id="filterStartDate" class="form-control font-mono" style="font-size: 0.78rem;">
+              <span style="font-size: 0.75rem; color: var(--text-muted);">&rarr;</span>
+              <input type="date" id="filterEndDate" class="form-control font-mono" style="font-size: 0.78rem;">
+              <button id="btnDateRangeQuery" class="btn btn-outline btn-sm" title="Execute IDBKeyRange range query on Timestamp Index">
+                IDB Range
+              </button>
+              <button id="btnResetFilters" class="btn btn-outline btn-sm">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Incidents Data Table -->
+          <div class="table-responsive">
+            <table class="incident-table" id="incidentTable">
               <thead>
                 <tr>
-                  <th>Emergency ID</th>
-                  <th>Patient & Phone</th>
-                  <th>Incident Type</th>
+                  <th>ID</th>
+                  <th>Timestamp</th>
+                  <th>Category</th>
+                  <th>Priority</th>
+                  <th>Resp Time</th>
                   <th>Severity</th>
-                  <th>Area / Coordinates</th>
-                  <th>Status</th>
+                  <th>Location</th>
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody id="emergencies-table-body">
-                <!-- Populated via JavaScript -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- VIEW 4: AMBULANCE FLEET MANAGEMENT -->
-      <!-- ================================================================= -->
-      <section id="view-ambulances" class="view-panel">
-        <div class="view-header">
-          <div>
-            <h2 class="view-title">Ambulance Fleet & Equipment Registry</h2>
-            <p class="view-subtitle">Manage ALS, BLS, and Patient Transport units, driver assignments, and vehicle statuses.</p>
-          </div>
-          <div class="view-actions">
-            <button id="btn-open-new-ambulance" class="btn btn-primary btn-ripple">
-              <i class="fa-solid fa-plus me-1"></i> Register New Ambulance
-            </button>
-          </div>
-        </div>
-
-        <!-- Fleet Filter Toolbar -->
-        <div class="card mb-3">
-          <div class="card-body py-2">
-            <div class="row g-2 align-items-center">
-              <div class="col-md-5">
-                <div class="input-icon-group">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-                  <input type="text" id="amb-search-input" class="form-control form-control-sm" placeholder="Search by ID, Vehicle No, Driver, or Area...">
-                </div>
-              </div>
-              <div class="col-md-3">
-                <select id="amb-filter-status" class="form-select form-select-sm">
-                  <option value="all">Filter: All Statuses</option>
-                  <option value="Available">Available</option>
-                  <option value="Dispatched">Dispatched</option>
-                  <option value="On Scene">On Scene</option>
-                  <option value="Maintenance">Maintenance</option>
-                </select>
-              </div>
-              <div class="col-md-3">
-                <select id="amb-filter-type" class="form-select form-select-sm">
-                  <option value="all">Filter: All Vehicle Types</option>
-                  <option value="Advanced Life Support">Advanced Life Support (ALS)</option>
-                  <option value="Basic Life Support">Basic Life Support (BLS)</option>
-                  <option value="Patient Transport Vehicle">Patient Transport (PTV)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Ambulance Table -->
-        <div class="card">
-          <div class="card-body p-0 table-responsive">
-            <table class="table custom-table mb-0">
-              <thead>
+              <tbody id="incidentTableBody">
                 <tr>
-                  <th>Unit ID</th>
-                  <th>Plate Number</th>
-                  <th>Driver Contact</th>
-                  <th>Vehicle Capability</th>
-                  <th>Station Area</th>
-                  <th>Operational Status</th>
-                  <th>Status Override</th>
+                  <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                    No incident records loaded. Register an incident or generate P3 synthetic records.
+                  </td>
                 </tr>
-              </thead>
-              <tbody id="ambulance-table-body">
-                <!-- Populated via JavaScript -->
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
 
-      <!-- ================================================================= -->
-      <!-- VIEW 5: BOTTLENECK DETECTOR & ADVANCED ANALYTICS -->
-      <!-- ================================================================= -->
-      <section id="view-analytics" class="view-panel">
-        <div class="view-header">
-          <div>
-            <h2 class="view-title"><i class="fa-solid fa-brain text-danger me-2"></i> Smart Emergency Bottleneck Detector & Analytics</h2>
-            <p class="view-subtitle">Algorithmic pattern recognition using JavaScript Maps, Sets, and reduction pipelines to eliminate dispatch latency.</p>
-          </div>
-        </div>
-
-        <!-- Intelligent Enhancement: Bottleneck Detector Cards -->
-        <div class="bottleneck-section mb-4">
-          <div class="section-badge-header mb-3">
-            <span class="badge bg-danger"><i class="fa-solid fa-triangle-exclamation me-1"></i> AI BOTTLENECK INSIGHTS</span>
-            <span class="text-muted small ms-2">Real-time heuristics analyzing active call frequency against stationed fleet density.</span>
-          </div>
-          <div id="bottleneck-insights-container" class="row">
-            <!-- Dynamically injected bottleneck insight cards -->
-          </div>
-        </div>
-
-        <!-- Chart.js Visualisation Matrix -->
-        <div class="charts-matrix-grid">
-          <!-- Chart 1: Severity Distribution -->
-          <div class="card chart-card">
-            <div class="card-header">
-              <h3 class="card-title"><i class="fa-solid fa-chart-pie text-danger me-2"></i> Severity Distribution</h3>
-            </div>
-            <div class="card-body chart-wrapper">
-              <canvas id="chart-severity"></canvas>
+          <!-- Table Pagination Toolbar -->
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem;">
+            <span id="paginationInfo">Showing 0 of 0 records</span>
+            <div style="display: flex; gap: 0.4rem;">
+              <button id="btnPrevPage" class="btn btn-outline btn-sm" disabled>&larr; Prev</button>
+              <span id="pageNumberDisplay" class="param-badge-pill">Page 1</span>
+              <button id="btnNextPage" class="btn btn-outline btn-sm" disabled>Next &rarr;</button>
             </div>
           </div>
+        </section>
 
-          <!-- Chart 2: Emergency Types Breakdown -->
-          <div class="card chart-card">
-            <div class="card-header">
-              <h3 class="card-title"><i class="fa-solid fa-chart-area text-warning me-2"></i> Emergency Types Breakdown</h3>
-            </div>
-            <div class="card-body chart-wrapper">
-              <canvas id="chart-type"></canvas>
-            </div>
-          </div>
-
-          <!-- Chart 3: Area-wise Demand -->
-          <div class="card chart-card">
-            <div class="card-header">
-              <h3 class="card-title"><i class="fa-solid fa-city text-primary me-2"></i> Area-Wise Incident Frequency</h3>
-            </div>
-            <div class="card-body chart-wrapper">
-              <canvas id="chart-area-demand"></canvas>
-            </div>
-          </div>
-
-          <!-- Chart 4: Fleet Status & Utilisation -->
-          <div class="card chart-card">
-            <div class="card-header">
-              <h3 class="card-title"><i class="fa-solid fa-truck-ramp-box text-success me-2"></i> Ambulance Fleet Utilisation</h3>
-            </div>
-            <div class="card-body chart-wrapper">
-              <canvas id="chart-fleet-status"></canvas>
-            </div>
-          </div>
-
-          <!-- Chart 5: Response Times vs SLA Benchmark -->
-          <div class="card chart-card">
-            <div class="card-header">
-              <h3 class="card-title"><i class="fa-solid fa-wave-square text-info me-2"></i> Response Time vs National SLA (8m)</h3>
-            </div>
-            <div class="card-body chart-wrapper">
-              <canvas id="chart-response-time"></canvas>
-            </div>
-          </div>
-
-          <!-- Chart 6: Case Outcomes -->
-          <div class="card chart-card">
-            <div class="card-header">
-              <h3 class="card-title"><i class="fa-solid fa-circle-notch text-emerald me-2"></i> Incident Outcome Ratio</h3>
-            </div>
-            <div class="card-body chart-wrapper">
-              <canvas id="chart-outcome"></canvas>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODALS -->
-  <!-- ===================================================================== -->
-
-  <!-- Modal: Register Emergency -->
-  <div id="modal-new-emergency" class="custom-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-emg-title">
-    <div class="custom-modal-box">
-      <div class="modal-header">
-        <h3 id="modal-emg-title" class="modal-title"><i class="fa-solid fa-triangle-exclamation text-danger me-2"></i> Register New Emergency</h3>
-        <button id="btn-close-emergency-modal" class="btn-close-modal" aria-label="Close dialog">&times;</button>
       </div>
-      <form id="form-register-emergency">
-        <div class="modal-body">
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label" for="emg-patient-name">Patient Name *</label>
-              <input type="text" id="emg-patient-name" class="form-control" placeholder="e.g. Anand Murthy" required>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="emg-contact-number">Contact Phone (10-15 digits) *</label>
-              <input type="tel" id="emg-contact-number" class="form-control" placeholder="+91 98765 43210" required>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="emg-type-select">Emergency Type *</label>
-              <select id="emg-type-select" class="form-select" required>
-                <option value="">-- Select Incident Type --</option>
-                <option value="Road Accident">Road Accident</option>
-                <option value="Cardiac Emergency">Cardiac Emergency</option>
-                <option value="Fire Injury">Fire Injury</option>
-                <option value="Stroke">Stroke</option>
-                <option value="Medical Emergency">Medical Emergency</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="emg-severity-select">Severity Level *</label>
-              <select id="emg-severity-select" class="form-select" required>
-                <option value="Critical">Critical (Immediate ALS Dispatch Required)</option>
-                <option value="High">High (Severe Trauma / High Urgency)</option>
-                <option value="Medium" selected>Medium (Standard Medical Emergency)</option>
-                <option value="Low">Low (Non-acute / Routine Transport)</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="emg-area-select">Bangalore Area / Sector *</label>
-              <select id="emg-area-select" class="form-select" required>
-                <!-- Populated dynamically -->
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="emg-landmark-input">Landmark / Street Address</label>
-              <input type="text" id="emg-landmark-input" class="form-control" placeholder="Near Metro Station / Signal">
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="emg-lat-input">Latitude (auto-filled) *</label>
-              <input type="number" step="any" id="emg-lat-input" class="form-control font-mono" required>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="emg-lng-input">Longitude (auto-filled) *</label>
-              <input type="number" step="any" id="emg-lng-input" class="form-control font-mono" required>
-            </div>
-            <div class="col-12">
-              <label class="form-label" for="emg-desc-input">Triage Clinical Description *</label>
-              <textarea id="emg-desc-input" class="form-control" rows="2" placeholder="Clinical observations, patient consciousness, visible injuries..." required></textarea>
-            </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 3. SETTINGS & PARAMETERS MODAL (Task 2 & P5 Demo)                          -->
+  <!-- ========================================================================= -->
+  <div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle">&#9881; System Preferences (Local Storage)</h3>
+        <button id="btnCloseSettings" class="btn btn-outline btn-sm" aria-label="Close Settings">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 0.8rem; color: var(--text-muted);">
+          All settings are stored as <strong>one consolidated JSON object</strong> in Local Storage and immediately alter the Web Worker parameters, incident defaults, and Canvas drawing theme.
+        </p>
+
+        <!-- 1. Dispatcher Name -->
+        <div class="form-group">
+          <label for="settingDispatcherName">Dispatcher Name *</label>
+          <input type="text" id="settingDispatcherName" class="form-control" value="Officer V. Ramanathan">
+        </div>
+
+        <!-- 2. Default Incident Category -->
+        <div class="form-group">
+          <label for="settingDefaultCategory">Default Incident Category *</label>
+          <select id="settingDefaultCategory" class="form-control">
+            <option value="Cardiac emergency">Cardiac emergency</option>
+            <option value="Road traffic accident">Road traffic accident</option>
+            <option value="Respiratory emergency">Respiratory emergency</option>
+            <option value="Trauma">Trauma</option>
+            <option value="General medical emergency">General medical emergency</option>
+          </select>
+        </div>
+
+        <!-- 3. Simulation Priority Threshold -->
+        <div class="form-group">
+          <label for="settingPriorityThreshold">Simulation Priority Alert Threshold *</label>
+          <select id="settingPriorityThreshold" class="form-control">
+            <option value="P1 - Critical">P1 - Critical</option>
+            <option value="P2 - High">P2 - High</option>
+            <option value="P3 - Medium">P3 - Medium</option>
+            <option value="P4 - Low">P4 - Low</option>
+          </select>
+        </div>
+
+        <!-- 4. Canvas Colour Theme -->
+        <div class="form-group">
+          <label for="settingCanvasTheme">Canvas Colour Theme *</label>
+          <select id="settingCanvasTheme" class="form-control">
+            <option value="cyber-navy">Cyber Navy (Control Room)</option>
+            <option value="high-contrast">High Contrast (Accessibility)</option>
+            <option value="radar-green">Radar Green (Tactical EMS)</option>
+          </select>
+        </div>
+
+        <!-- 5. Response-Time Warning Threshold -->
+        <div class="form-group">
+          <label for="settingWarningThreshold">Response-Time Warning Threshold (Minutes) *</label>
+          <input type="number" id="settingWarningThreshold" class="form-control font-mono" min="5" max="30" step="0.5" value="12.0">
+          <small style="font-size: 0.72rem; color: var(--text-subtle);">Directly controls outlier tagging in the Web Worker & Smart Response Engine.</small>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 0.5rem 0;">
+
+        <!-- Demonstration of Genuine Service Worker Cache Upgrade (P5) -->
+        <div>
+          <h4 style="font-size: 0.88rem; margin-bottom: 0.4rem;">Service Worker Cache Lifecycle (Parameter P5)</h4>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+            Test the genuine <strong>v1 to v2 Service Worker cache upgrade</strong> and automatic deletion of obsolete cache keys during activation.
+          </p>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <button type="button" id="btnUpgradeSWCache" class="btn btn-outline btn-sm">
+              Trigger SW Cache v1 &rarr; v2 Upgrade
+            </button>
+            <span id="swUpgradeStatus" style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--accent-green);"></span>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-new-emergency').classList.remove('modal-visible')">Cancel</button>
-          <button type="submit" class="btn btn-danger btn-ripple"><i class="fa-solid fa-paper-plane me-1"></i> Register & Queue Dispatch</button>
+
+        <!-- Demonstration of Genuine IndexedDB v2 Migration (Task 5 / P4) -->
+        <div style="margin-top: 0.5rem;">
+          <h4 style="font-size: 0.88rem; margin-bottom: 0.4rem;">IndexedDB Schema Migration (Version 2)</h4>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+            Trigger genuine <code>onupgradeneeded</code> migration from version 1 to version 2, adding secondary severity and composite indexes.
+          </p>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <button type="button" id="btnMigrateIDBv2" class="btn btn-outline btn-sm">
+              Execute IDB v1 &rarr; v2 Schema Migration
+            </button>
+            <span id="idbUpgradeStatus" style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--accent-green);"></span>
+          </div>
         </div>
-      </form>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnResetSettings" class="btn btn-outline">Reset to Defaults</button>
+        <button id="btnSaveSettings" class="btn btn-primary">&#10004; Save Settings</button>
+      </div>
     </div>
   </div>
 
-  <!-- Modal: Register Ambulance -->
-  <div id="modal-new-ambulance" class="custom-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-amb-title">
-    <div class="custom-modal-box">
-      <div class="modal-header">
-        <h3 id="modal-amb-title" class="modal-title"><i class="fa-solid fa-truck-medical text-primary me-2"></i> Register New Ambulance Unit</h3>
-        <button id="btn-close-ambulance-modal" class="btn-close-modal" aria-label="Close dialog">&times;</button>
-      </div>
-      <form id="form-register-ambulance">
-        <div class="modal-body">
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label" for="amb-vehicle-number">Vehicle Registration Number *</label>
-              <input type="text" id="amb-vehicle-number" class="form-control font-mono" placeholder="KA-01-XY-9999" required>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="amb-type-select">Vehicle Classification *</label>
-              <select id="amb-type-select" class="form-select" required>
-                <option value="Advanced Life Support">Advanced Life Support (ALS)</option>
-                <option value="Basic Life Support" selected>Basic Life Support (BLS)</option>
-                <option value="Patient Transport Vehicle">Patient Transport Vehicle (PTV)</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="amb-driver-name">Primary Driver / Paramedic *</label>
-              <input type="text" id="amb-driver-name" class="form-control" placeholder="Driver Full Name" required>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="amb-driver-phone">Driver Contact Phone *</label>
-              <input type="tel" id="amb-driver-phone" class="form-control" placeholder="+91 98450 00000" required>
-            </div>
-            <div class="col-12">
-              <label class="form-label" for="amb-area-select">Home Station Base (Bangalore Area) *</label>
-              <select id="amb-area-select" class="form-select" required>
-                <!-- Populated dynamically -->
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-new-ambulance').classList.remove('modal-visible')">Cancel</button>
-          <button type="submit" class="btn btn-primary btn-ripple"><i class="fa-solid fa-check me-1"></i> Register to Fleet</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <!-- JavaScript Modules in Dependency Order -->
-  <script src="js/data.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/animations.js"></script>
-  <script src="js/map.js"></script>
-  <script src="js/dispatch.js"></script>
-  <script src="js/analytics.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Master Application Script -->
+  <script src="app.js"></script>
 </body>
 </html>
