@@ -1,239 +1,213 @@
-# AstraResQ – Intelligent Emergency Response & Ambulance Dispatch System
+# ASTRARESQ – SMART AMBULANCE PRIORITY SIMULATOR
+### *Every Second Matters. Every Response Counts.*
 
-![AstraResQ System](https://img.shields.io/badge/System-AstraResQ%20v2.4-ef4444?style=for-the-badge)
-![Architecture](https://img.shields.io/badge/Architecture-Vanilla%20JS%20ES6+-10b981?style=for-the-badge)
-![Status](https://img.shields.io/badge/Academic-Demonstration%20Ready-3b82f6?style=for-the-badge)
+![AstraResQ System](https://img.shields.io/badge/System-AstraResQ%20v2.0-ef4444?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/Architecture-Pure%20Vanilla%20HTML5%20APIs-00e5ff?style=for-the-badge)
+![PWA](https://img.shields.io/badge/PWA-Offline%20Capable%20ServiceWorker-10b981?style=for-the-badge)
+![Academic](https://img.shields.io/badge/Course-Full%20Stack%20Development%20Lab%204-8b5cf6?style=for-the-badge)
 
-> **Academic Simulation Disclaimer:** AstraResQ is an educational simulator for algorithmic dispatch and resource planning using simulated Bangalore geographic models. It does not interface with or reflect real-world 108/112 ambulance services or live GPS beacons.
-
----
-
-## 1. Project Introduction
-
-**AstraResQ** is a high-performance web-based command operations platform designed to simulate modern metropolitan emergency medical services (EMS). The system pairs a high-contrast operations dashboard with an intelligent dispatch engine that pairs emergency victims with optimal life-support units using real-time mathematical calculations, equipment-urgency matching, and predictive bottleneck analysis.
-
-Designed with an aesthetic inspired by military aerospace operations and smart-city dispatch command rooms, AstraResQ operates natively in both **Black Mode** (`#080808`) and **White Mode** (`#FFFFFF`), providing dispatch officers with situational clarity, interactive Bangalore transit simulations, and live visual telemetry.
+> **IMPORTANT ACADEMIC SIMULATION DISCLAIMER:**  
+> **AstraResQ is an educational software engineering simulation**, not a real-world emergency dispatch or clinical triage system. All priority scoring formulas, response-time calculations, and ambulance movements are configurable academic simulation rules. Never present or interpret simulated recommendations as clinical decisions or real ambulance dispatch instructions.
 
 ---
 
-## 2. Problem Statement
+## 1. Project Overview & Problem Statement
 
-Emergency Medical Services in expanding metropolises face four chronic operational vulnerabilities:
-1. **Inefficient Dispatch Allocation:** Dispatchers manually matching ambulances frequently assign vehicles based solely on base locations, ignoring real-time transit distance or clinical equipment matching (e.g., assigning a basic transport vehicle to a patient suffering acute myocardial infarction).
-2. **Golden-Hour Delays:** Inability to project arrival times (ETA) accurately through high-density urban corridors results in lost minutes during acute trauma and stroke events.
-3. **Double Assignment & Race Conditions:** Concurrent dispatches by multiple operators can cause conflicting vehicle commitments.
-4. **Unidentified Regional Hotspots:** Dispatch logs are rarely synthesized in real time, preventing emergency planners from pre-positioning ambulances in areas experiencing recurring cardiac or road accident spikes.
+In metropolitan emergency medical services (EMS), seconds make the difference between patient survival and morbidity. Dispatch operators face severe operational challenges:
+1. **Algorithmic Priority Allocation:** Managing triage categories under time constraints.
+2. **Transit & Golden-Hour Latency:** Tracking simulated response times across congested transit corridors.
+3. **Hotspot & Anomaly Identification:** Detecting spatial emergency clusters and severe response outliers before systemic paralysis occurs.
+4. **Network Resilience & Offline Continuity:** Dispatch workstations must operate continuously even during catastrophic network outages.
 
----
-
-## 3. Project Objectives
-
-- **Automated Recommendation:** Implement the **Haversine great-circle distance algorithm** combined with equipment-suitability scoring to recommend the best vehicle in milliseconds.
-- **Visual Transit Simulation:** Render an interactive simulated canvas map of Bangalore with real-time vector movement, moving vehicles along arterial corridors with live distance and ETA telemetry.
-- **Original Intelligent Enhancement:** Develop the **Smart Emergency Bottleneck Detector** to isolate systemic latency and recommend strategic vehicle re-positioning.
-- **Academic Rubric Compliance:** Demonstrate exhaustive, genuine implementation of pure JavaScript ES6+ features—Objects, Arrays, Sets, Maps, Promises, async/await, DOM event delegation, Web Audio API synthesis, and LocalStorage persistence.
+**AstraResQ** resolves these challenges through an educational, zero-dependency, pure Vanilla HTML5 command dashboard. It integrates all **seven native HTML5 APIs** into a unified, client-side progressive web application that delivers high-performance analytics, interactive Canvas 2D telemetry, background Web Worker computation, and offline IndexedDB persistence.
 
 ---
 
-## 4. Technology Stack
+## 2. Technology Restrictions & Compliance
 
-- **Markup & Layout:** HTML5 Semantic Architecture (ARIA accessible, role dialogs, landmark regions).
-- **Styling:** CSS3 Custom Properties (Design Tokens), Flexbox, CSS Grid, Hardware-accelerated CSS Keyframe animations.
-- **Scripting:** Pure Vanilla JavaScript (ES6+), Object-Oriented and Functional paradigms (no React/Angular/Vue).
-- **Visualization:** [Chart.js 4.4.x](https://www.chartjs.org/) for responsive charts (Doughnut, Polar Area, Bar, Line).
-- **Icons & Typography:** Font Awesome 6.5.1, Google Fonts (*Inter*, *Rajdhani*, *JetBrains Mono*).
-- **Sound Generation:** Native Web Audio API Synthesizer (Zero MP3 audio files; pure procedural waveform synthesis).
-- **Storage:** LocalStorage with fault-tolerant JSON serialization, schema migration, and seed restoration.
+To satisfy the academic rubric requirements, **AstraResQ strictly enforces 100% native web platform APIs**:
+- **Markup:** Semantic HTML5 (ARIA landmark roles, accessible controls).
+- **Styling:** Responsive CSS3 (CSS Grid, Flexbox, CSS Custom Properties, hardware-accelerated animations).
+- **Scripting:** Pure Vanilla JavaScript (ES6+ async/await, Promises, typed structures).
+- **Native APIs Utilized:**
+  1. **Service Workers (Cache API)** – App shell caching, offline operations, cache v1 $\to$ v2 migration.
+  2. **Web Workers** – Multithreaded background algorithmic analysis (P1) without UI thread blocking.
+  3. **IndexedDB** – High-capacity transactional client-side database (`astraresq_R`) with custom Promise wrappers and v2 migration.
+  4. **Canvas 2D API** – Custom high-DPI visual analytics charts (P2) with mouse hit-testing and PNG export.
+  5. **Geolocation API** – GPS coordinate intake with fallback handling and accuracy telemetry.
+  6. **Local Storage** – Persistent system preferences saved as a unified JSON object.
+  7. **Session Storage** – Automatic draft saving on every keystroke and periodic timer (P6).
+
+*Strictly zero external frameworks or dependencies are loaded (No React, Angular, Vue, Chart.js, D3, Dexie, idb, or Workbox).*
 
 ---
 
-## 5. Application Modules
+## 3. Register Number ($R$) Dynamic Parameter Formulations
+
+The system dynamically adapts all assignment rules based on the user's university register number $R$ (last 3 digits):
+
+$$\text{Active Preset: } R = 247$$
+
+| Parameter | Mathematical Formula | Calculated Value ($R=247$) | Assignment Rule & Implementation |
+| :--- | :--- | :--- | :--- |
+| **P1** | $R \pmod 3$ | **1** | **Rolling Response-Time Statistics:** Rolling average, minimum, and maximum simulated response times calculated over window $W = 3 + (R \pmod 5) = 5$ entries. |
+| **P2** | $R \pmod 4$ | **3** | **Category Donut Chart:** Native Canvas 2D donut chart showing category distribution with angular hit-testing. |
+| **P3** | $5000 + 100 \times (R \pmod{50})$ | **9,700** | **Synthetic Dataset Size:** Exact number of synthetic records generated around Bangalore reference coordinates. |
+| **P4** | $\text{astraresq\_}R$ | **`astraresq_247`** | **IndexedDB Database Name:** Object store `incidents` with mandatory index (`timestampIndex` since $R$ is odd). |
+| **P5** | $\text{astraresq-}R\text{-v1} \to \text{v2}$ | **`astraresq-247-v1` $\to$ `v2`** | **Service Worker Cache Keys:** Pre-caches app shell; supports genuine v1 to v2 migration and purge. |
+| **P6** | $2 + (R \pmod 4)$ seconds | **5 seconds** | **SessionStorage Autosave Interval:** Periodic draft debouncing timer scheduled via `setInterval`. |
+
+### Full Parameter Algorithm Table:
+* **$P_1$ (Web Worker Analysis):**
+  * $0 \implies$ Geographical proximity clustering using Haversine distance, $D = 50 + R\text{ m}$.
+  * $1 \implies$ Rolling average, min, and max of response time with window $W = 3 + (R \pmod 5)$.
+  * $2 \implies$ Response-time anomaly detection using z-score and $T = 1.5 + 0.25 \times (R \pmod 5)$.
+* **$P_2$ (Canvas 2D Visualization):**
+  * $0 \implies$ Bar chart by incident category.
+  * $1 \implies$ Line chart over time.
+  * $2 \implies$ Geographical scatter map coloured by $P_1$ results.
+  * $3 \implies$ Donut chart by category.
+
+*(Note: AstraResQ includes a live interactive Register Number switcher in the UI header allowing evaluation of ANY 3-digit $R$ value instantly!)*
+
+---
+
+## 4. System Architecture & Integrated Data Flow
+
+The seven HTML5 APIs are tightly coupled in an end-to-end event-driven pipeline:
 
 ```
-astraresq/
-├── index.html                  # Master Single Page Application structure & modal definitions
-├── css/
-│   └── style.css               # Futuristic Command Center styles, tokens, and animations
-├── js/
-│   ├── data.js                 # Bangalore coordinates, seed records, Sets, Maps & Haversine formula
-│   ├── storage.js              # Resilient LocalStorage persistence layer with fallback recovery
-│   ├── animations.js           # Web Audio API synthesizer, counters, toasts, and intro splash
-│   ├── map.js                  # Canvas 2D Bangalore radar grid, coordinate projection, LERP movement
-│   ├── dispatch.js             # Scoring engine, async dispatch confirmation, concurrency locks
-│   ├── analytics.js            # Smart Bottleneck Detector and Chart.js theme-aware rendering
-│   └── app.js                  # Master orchestrator, view routing, forms, and test scenario harness
-├── assets/                     # Application assets directory
-├── README.md                   # Comprehensive technical documentation
-└── AI_USAGE.md                 # Academic AI transparency disclosure log
+[HTML5 Geolocation API]
+       │
+       ▼ (GPS Lat/Lon/Accuracy captured or manual fallback)
+[Incident Registration Form]
+       │
+       ├─► [Session Storage] (Draft saved on every keystroke + every P6 seconds)
+       │
+       ▼ (Submit Incident)
+[IndexedDB: astraresq_R] (Transactional persistence & IDBKeyRange queries)
+       │
+       ▼ (postMessage payload)
+[Web Worker: worker.js] (Background execution of P1 algorithm: 0, 1, or 2)
+       │
+       ├─► [Worker Progress Events] (Animated UI progress bar & percentage)
+       ▼ (Complete results)
+[Native Canvas 2D Engine] (Renders P2 chart with DPI scaling & hover hit-testing)
+       ▲
+       │
+[Local Storage] (Preferences alter worker warning thresholds & Canvas theme)
+       ▲
+[Service Worker] (App shell cached for complete offline resilience)
 ```
-
-### Module Roles:
-1. **Command Dashboard (`#view-dashboard`):** Real-time KPI counters (animated from zero), active incident queue with triage color bands, fleet status matrix, and real-time activity log.
-2. **Live Dispatch Center (`#view-dispatch`):** 3-panel command setup containing the Left Queue Panel, Center Bangalore Canvas Map, and Right Decision Engine Console.
-3. **Emergency Intake (`#view-emergencies`):** Interactive reporting module with strict input validation, Bangalore coordinate auto-filling, duplicate detection via Sets, and priority classification.
-4. **Ambulance Fleet (`#view-ambulances`):** Registry of Advanced Life Support (ALS), Basic Life Support (BLS), and Patient Transport (PTV) units with status overrides and station reallocation.
-5. **Analytics & Bottleneck Hub (`#view-analytics`):** Dynamic intelligence insights identifying demand spikes and 6 interactive Chart.js graphs reflecting live system state.
 
 ---
 
-## 6. Data Modelling
+## 5. Database Schema & Migration Specification
 
-### Ambulance Object Schema
+### Database Details:
+* **Name:** `astraresq_R` (e.g., `astraresq_247`)
+* **Primary Object Store:** `incidents`
+* **Key Path:** `id` (String: e.g., `INC-247-123456` or `SYNTH-247-00001`)
+
+### Indexes:
+1. **Mandatory Index:**
+   * If $R$ is even $\implies$ `categoryIndex` on property `category`.
+   * If $R$ is odd $\implies$ `timestampIndex` on property `timestamp`.
+2. **Secondary Useful Indexes:**
+   * `priorityIndex` on property `priority`.
+   * `responseTimeIndex` on property `simulatedResponseTime`.
+3. **Genuine Version 2 Migration (`onupgradeneeded`):**
+   * Checks `event.newVersion >= 2`
+   * Adds `severityIndex` on property `severity`.
+   * Adds composite index `priority_category` on `['priority', 'category']`.
+
+### Incident Record Entity Schema:
 ```javascript
 {
-  id: "AMB-101",
-  vehicleNumber: "KA-01-EA-1011",
-  driverName: "Rajesh Kumar",
-  driverPhone: "+91 98450 12345",
-  type: "Advanced Life Support", // "Advanced Life Support" | "Basic Life Support" | "Patient Transport Vehicle"
-  equipment: ["Ventilator", "Defibrillator", "Oxygen", "Multipara Monitor"],
-  location: {
-    area: "Koramangala",
-    latitude: 12.9352,
-    longitude: 77.6245
-  },
-  status: "Available", // "Available" | "Dispatched" | "On Scene" | "Returning" | "Maintenance"
-  currentEmergency: null,
-  totalTrips: 18,
-  fuelLevel: 88,
-  speedKmH: 0
+  id: "INC-247-817294",                     // Unique string ID
+  timestamp: "2026-11-26T14:30:00.000Z",    // ISO 8601 string
+  category: "Cardiac emergency",             // Emergency category
+  severity: 8,                              // Integer 1 to 10
+  priority: "P1 - Critical",                // Configurable simulation priority
+  simulatedResponseTime: 7.5,               // Numeric (minutes)
+  latitude: 12.9716,                        // Floating-point degrees
+  longitude: 77.5946,                       // Floating-point degrees
+  accuracy: 15,                             // Metres
+  locationStatus: "captured",               // "captured" | "manual" | "pending"
+  description: "Patient experiencing...",   // Free-text observations
+  isSynthetic: false,                       // Boolean flag
+  ambulanceId: "AMB-101",                   // Assigned vehicle ID or null
+  incidentStatus: "Dispatched"              // "Queued" | "Dispatched" | "Resolved (Sim)"
 }
 ```
 
-### Emergency Incident Object Schema
-```javascript
-{
-  id: "EMG-8001",
-  patientName: "Arunachalam Verma",
-  contactNumber: "+91 98765 11001",
-  type: "Cardiac Emergency", // "Cardiac Emergency" | "Road Accident" | "Stroke" | "Fire Injury" | "Medical Emergency" | "Other"
-  severity: "Critical",       // "Critical" | "High" | "Medium" | "Low"
-  location: {
-    area: "Koramangala",
-    latitude: 12.9352,
-    longitude: 77.6245,
-    landmark: "Near Forum Mall 7th Block"
-  },
-  description: "Acute chest pain, severe diaphoresis, unconscious on floor.",
-  status: "Pending",          // "Pending" | "Assigned" | "On Scene" | "Resolved"
-  assignedAmbulance: null,
-  reportedAt: "2026-11-19T02:22:19.000Z",
-  assignedAt: null,
-  arrivedAt: null,
-  resolvedAt: null,
-  responseTimeMinutes: null
-}
-```
-
 ---
 
-## 7. JavaScript Data Structures (Academic Evaluation Criteria)
+## 6. Installation & Localhost Execution Instructions
 
-AstraResQ avoids trivial declarations; all data structures perform essential functions:
+Because AstraResQ utilizes Service Workers and Web Workers, it must be served over `http://localhost` (or HTTPS) due to browser security origins.
 
-### Objects
-Used to encapsulate domain entities (`Ambulance`, `Emergency`, `DispatchRecord`, `SimulationState`, and `StorageService`).
-
-### Arrays
-Collections of entities are manipulated using higher-order functional methods:
-- `.filter()`: Filters idle units (`amb.status === 'Available'`), isolates active critical calls, and applies user search parameters.
-- `.map()`: Transforms raw ambulances into scored candidate objects containing distance, ETA, and composite scores.
-- `.reduce()`: Computes total response times across resolved incidents to produce fleet average response metrics and groups area incident frequencies.
-- `.sort()`: Arranges dispatch queues by clinical priority (`Critical` > `High` > `Medium` > `Low`) and ranks vehicle suitability descending.
-- `.find()`: Pinpoints unique vehicles and emergency records by identifier.
-- `.forEach()`: Iterates through coordinate nodes to render Bangalore arterial road links.
-
-### Sets
-- `registeredEmergencyIds` (`Set`): Enforces global uniqueness of incident records.
-- `registeredAreas` (`Set`): Maintains canonical list of validated Bangalore sector nodes.
-- `activeAssignedAmbulances` (`Set`): Atomic tracking of units committed to incidents, preventing duplicate dispatch attempts.
-- `assignmentLocks` (`Set`): Concurrency lock container preventing race conditions.
-
-### Maps
-- `ambulanceToEmergencyMap` (`Map`): Direct $O(1)$ key-value linkage between vehicles and assigned calls.
-- `areaDemandMap` (`Map`): Aggregates historical incident statistics per sector (total reports, critical tallies, cumulative response minutes).
-- `ambulanceUtilisationMap` (`Map`): Tracks mileage, completed trips, and active run-time per unit.
-
----
-
-## 8. Event Handling Architecture
-
-The application uses an event-driven architecture with clean delegation:
-- **Navigation & Routing:** Dynamic view switching via `data-view` attributes without browser reloads.
-- **Interactive Forms:** Form submission listeners with multi-stage input validation preventing invalid or incomplete records.
-- **Real-Time Search & Filtering:** Dynamic input listeners on search bars and drop-downs that re-render tables instantly.
-- **Theme Switching:** Instant toggle between Black and White modes with immediate chart recoloring.
-- **Audio Control:** Toggle button controlling Web Audio API state.
-- **Map Interaction:** Canvas `mousedown`, `mousemove`, `mouseup`, `wheel`, and `click` listeners supporting panning, zooming, and marker inspection.
-
----
-
-## 9. Asynchronous Programming
-
-Asynchronous paradigms are integrated into the core dispatch lifecycle:
-1. **Network Simulation:** `DispatchEngine.confirmDispatch()` simulates network handshake latency using `await new Promise(resolve => setTimeout(resolve, 600))`.
-2. **Animation Loop:** `BangaloreSimulationMap.startRenderLoop()` utilizes `requestAnimationFrame()` for 60 FPS coordinate interpolation, radar sweeps, and telemetry computations.
-3. **Controlled Failure Simulation:** A toggle switch in the UI allows examiners to simulate network dropouts, testing `try...catch...finally` exception boundaries and user retry feedback.
-
----
-
-## 10. Intelligent Enhancement: Smart Emergency Bottleneck Detector
-
-Located in the **Analytics & Bottlenecks** module, this algorithm analyses all historical dispatches and active calls to identify systemic weaknesses:
-- **Hotspot Identification:** Detects sectors where call volume exceeds statistical thresholds.
-- **Critical Vulnerability Index:** Flags areas with high critical incident frequencies where stationed ALS ambulances are deficient (e.g., Koramangala with 4 critical calls but only 1 nearby unit).
-- **Latency Diagnostics:** Flags corridors where average response time exceeds the national SLA benchmark of 8 minutes.
-- **Automated Recommendations:** Dynamically generates tactical resource allocation advice (e.g., *"Re-allocate at least 1 dedicated ALS unit permanently to Koramangala"*).
-
----
-
-## 11. How to Run the Application
-
-Because AstraResQ is built using standard Vanilla JavaScript (ES6+), it requires no build tools or package managers:
-
-1. Clone or extract the repository folder:
+### Option 1: Native Python HTTP Server (Recommended)
+1. Open PowerShell / Terminal in the project root:
+   ```powershell
+   cd C:\Users\Admin\.gemini\antigravity\scratch\astraresq
    ```
-   astraresq/
-   ```
-2. Open using any static HTTP development server (e.g., Python, Node, or VS Code Live Server):
-   ```bash
-   # Using Python 3:
-   cd astraresq
+2. Start the local HTTP server:
+   ```powershell
    python -m http.server 8000
    ```
-   *Alternatively, open `index.html` directly in any modern browser (Chrome, Edge, Firefox, Safari).*
 3. Open your browser and navigate to:
    ```
    http://localhost:8000
    ```
 
----
-
-## 12. Academic Demonstration Workflow (Examiner Walkthrough)
-
-Follow this 5-minute walkthrough to verify every evaluation requirement:
-
-1. **Cinematic Intro:** Observe the radar boot sequence and emergency pulse (or click *"Skip Intro"*).
-2. **Theme Switching:** Click the **Sun/Moon** icon in the top header to switch between Black and White modes. Verify that canvas backgrounds, tables, cards, and charts adjust instantly.
-3. **Sound Activation:** Click the **Volume** icon in the header to unmute procedural audio chimes.
-4. **Inject Critical Incident:** Click the **"Quick Test: Critical Call"** button in the header. Notice the instant toast alert and automated transition into the **Live Dispatch Center**.
-5. **Review Recommendation:** In the Right Console, observe the automated AI recommendation:
-   - Composite match score (e.g., 94/100).
-   - Haversine distance in km and estimated ETA.
-   - Clinical equipment matching rationale.
-6. **Authorize Dispatch:** Click **"AUTHORIZE DISPATCH"**:
-   - Hear the procedural confirmation chime.
-   - Observe the ambulance marker on the Bangalore map move in real time along the transit corridor.
-   - Watch live telemetry updates (remaining distance, speed, ETA) inside the HUD.
-7. **Simulate Failure Boundary:** Check the **"Simulate Network Timeout"** switch in the top right, select another pending incident, and attempt dispatch. Observe the red error toast and retry capability. Uncheck the switch to restore normal operation.
-8. **Incident Completion:** When the moving ambulance arrives on scene, click **"Complete Incident & Return Unit"**. Observe the unit return to `Available` status and log to history.
-9. **Inspect Bottleneck Detector:** Click **Bottleneck & Analytics** in the sidebar. Review the dynamically generated bottleneck cards and interactive Chart.js graphs.
-10. **Reset Demo Data:** Click **"Reset Demo Data"** in the sidebar footer to restore default baseline seeds at any time.
+### Option 2: Live Server or Any Static Host
+* Visual Studio Code Live Server extension: Right click `index.html` $\to$ **Open with Live Server**.
 
 ---
 
-## 13. Limitations & Future Roadmap
+## 7. Complete Feature Walkthrough
 
-- **Simulated Coordinates:** Uses Bangalore landmark coordinates with Euclidean and Haversine road projections rather than live GIS vector layers.
-- **Single-tenant Storage:** Uses LocalStorage; enterprise deployments would connect to a distributed PostgreSQL/PostGIS database via WebSockets.
-- **Future Enhancements:** Integration with real-time OpenStreetMap/Leaflet tiles and integration with hospital emergency department bed availability APIs.
+### 1. Simulated Ambulance Fleet Management (Section 13)
+* Tracks 6 simulated ambulance units (`AMB-101` to `AMB-106`) across Bangalore base locations.
+* Tracks status: `Available`, `Dispatched`, `On Scene`, `Returning`.
+* Real-time dispatching from the **Priority Simulation Queue**, sorting cases by priority weight ($P_1 > P_2 > P_3 > P_4$) and severity.
+* Releasing units updates incident status to `Resolved (Sim)` and increments completed trips.
+
+### 2. Smart Response Insight Engine (Section 14 Innovation)
+* Autonomous analytical layer evaluating worker output:
+  * Detects incidents exceeding the `warningThreshold` set in LocalStorage.
+  * Identifies geographic emergency clusters and recommends staging units.
+  * Calculates fleet workload utilization percentage.
+  * Produces an educational response-efficiency summary report.
+
+### 3. Native Canvas 2D Analytics (Task 7 & P2)
+* Implements crisp `devicePixelRatio` scaling.
+* Supports responsive resizing via `ResizeObserver`.
+* Click/hover hit-testing with interactive floating tooltip displaying incident telemetry.
+* One-click **Export PNG** feature generating high-resolution telemetry snapshots.
+
+### 4. High-Volume Synthetic Data Generator (Task 5 & P3)
+* Bulk generates exactly $P_3 = 5000 + 100 \times (R \pmod{50})$ synthetic incidents.
+* Uses a single atomic read-write IndexedDB transaction.
+* Benchmarks insertion throughput using high-resolution `performance.now()`.
+
+### 5. Multithreaded Web Worker & Benchmark Comparison (Task 6)
+* Offloads algorithmic heavy lifting to `worker.js`.
+* Granular progress reporting updating animated UI progress bars.
+* Cancel execution at any time via `worker.terminate()`.
+* "Run on Main Thread" execution benchmark showing the exact UI-blocking penalty avoided by the Web Worker.
+
+---
+
+## 8. Offline Resilience Workflow
+
+1. On initial visit, the Service Worker pre-caches the complete application shell:
+   * `index.html`, `style.css`, `app.js`, `worker.js`, `manifest.json`, and icons.
+2. If the user disconnects their internet connection (or airplane mode is engaged):
+   * The UI beacon switches to **OFFLINE** mode via the `window.addEventListener('offline')` listener.
+   * All navigation and asset fetches are fulfilled from the active Cache API (`astraresq-247-v1`).
+   * New incidents can be recorded using manual coordinates or location-pending fallbacks.
+   * All data continues to persist locally in IndexedDB.
+   * Background Web Worker analysis and Canvas rendering continue to operate flawlessly.
+3. When network connectivity is restored, the `online` event fires, seamlessly resuming normal operation.
